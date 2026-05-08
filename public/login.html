@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins', sans-serif;
+background:#f4f4f4;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.login-box{
+background:white;
+padding:40px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+width:350px;
+text-align:center;
+}
+
+.login-box h1{
+margin-bottom:25px;
+color:#0b3d91;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#ff9800;
+border:none;
+color:white;
+font-size:16px;
+border-radius:5px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#e68900;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login-box">
+
+<h1>Admin Login</h1>
+
+<input type="text" id="username" placeholder="Username">
+
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="login()">
+Login
+</button>
+
+</div>
+
+<script>
+
+async function login(){
+
+let username = document.getElementById("username").value;
+
+let password = document.getElementById("password").value;
+
+if(!username || !password){
+
+alert("Please fill all fields");
+
+return;
+
+}
+
+try{
+
+const response = await fetch("/login", {
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body: JSON.stringify({
+username,
+password
+})
+
+});
+
+const data = await response.json();
+
+if(data.success){
+
+localStorage.setItem("isLoggedIn", "true");
+
+alert("Login Successful ✅");
+
+window.location.href = "admin.html";
+
+}
+
+else{
+
+alert("Invalid Credentials ❌");
+
+}
+
+}
+
+catch(err){
+
+alert("Server Error ❌");
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

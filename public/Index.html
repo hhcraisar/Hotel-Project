@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hotel Highway Crown</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins', sans-serif;
+background:#f8f9fa;
+color:#333;
+}
+
+/* Loader */
+
+#loader{
+position:fixed;
+width:100%;
+height:100vh;
+background:white;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+.loader-circle{
+width:60px;
+height:60px;
+border:6px solid #ddd;
+border-top:6px solid #0b3d91;
+border-radius:50%;
+animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+100%{
+transform:rotate(360deg);
+}
+}
+
+/* Header */
+
+header{
+background:#0b3d91;
+color:white;
+padding:15px;
+text-align:center;
+}
+
+/* Navbar */
+
+nav{
+display:flex;
+justify-content:center;
+background:#111;
+flex-wrap:wrap;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+nav a{
+color:white;
+padding:15px 20px;
+text-decoration:none;
+transition:0.3s;
+}
+
+nav a:hover{
+background:#ff9800;
+}
+
+/* Hero Section */
+
+.hero{
+height:90vh;
+
+background:
+linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb');
+
+background-size:cover;
+background-position:center;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+color:white;
+text-align:center;
+padding:20px;
+}
+
+.hero h1{
+font-size:50px;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:20px;
+margin-bottom:20px;
+}
+
+/* Button */
+
+.btn{
+background:#ff9800;
+color:white;
+padding:12px 25px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+font-size:16px;
+transition:0.3s;
+}
+
+.btn:hover{
+background:#e68900;
+transform:scale(1.05);
+}
+
+/* Sections */
+
+.container{
+padding:60px 20px;
+text-align:center;
+}
+
+.section-title{
+font-size:32px;
+color:#0b3d91;
+margin-bottom:30px;
+}
+
+/* Grid */
+
+.grid{
+display:flex;
+flex-wrap:wrap;
+gap:20px;
+justify-content:center;
+}
+
+/* Cards */
+
+.card{
+background:white;
+border-radius:12px;
+width:280px;
+padding:15px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+transition:0.3s;
+overflow:hidden;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:10px;
+transition:0.4s;
+}
+
+.card img:hover{
+transform:scale(1.05);
+}
+
+.card h3{
+margin-top:15px;
+color:#0b3d91;
+margin-bottom:10px;
+}
+
+.card p{
+font-size:14px;
+line-height:1.6;
+}
+
+/* Booking Form */
+
+input, select{
+padding:12px;
+margin:10px;
+border-radius:5px;
+border:1px solid #ccc;
+width:250px;
+}
+
+/* Footer */
+
+footer{
+background:#111;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+/* Floating Buttons */
+
+.call-btn,
+.whatsapp-btn{
+position:fixed;
+right:15px;
+padding:14px;
+border-radius:50%;
+color:white;
+font-size:20px;
+text-decoration:none;
+z-index:999;
+}
+
+.call-btn{
+bottom:80px;
+background:#0b3d91;
+}
+
+.whatsapp-btn{
+bottom:20px;
+background:green;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:30px;
+}
+
+.hero p{
+font-size:16px;
+}
+
+nav{
+flex-direction:column;
+}
+
+.grid{
+flex-direction:column;
+align-items:center;
+}
+
+.card{
+width:90%;
+}
+
+input, select{
+width:90%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Loader -->
+
+<div id="loader">
+<div class="loader-circle"></div>
+</div>
+
+<!-- Header -->
+
+<header>
+<h1>Hotel Highway Crown</h1>
+<p>Premium Stay | NH-148 Raisar Jaipur</p>
+</header>
+
+<!-- Navbar -->
+
+<nav>
+<a href="#">Home</a>
+<a href="#rooms">Rooms</a>
+<a href="#gallery">Gallery</a>
+<a href="#services">Services</a>
+<a href="#booking">Booking</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<!-- Hero -->
+
+<section class="hero">
+
+<h1>Welcome to Hotel Highway Crown</h1>
+
+<p>Luxury Stay • Fine Dining • Premium Experience</p>
+
+<a href="#booking">
+<button class="btn">Book Now</button>
+</a>
+
+</section>
+
+<!-- Rooms -->
+
+<section class="container" id="rooms">
+
+<h2 class="section-title">Our Rooms</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2">
+<h3>Standard Room</h3>
+<p>₹1500 / Night</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a">
+<h3>Deluxe Room</h3>
+<p>₹2500 / Night</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa">
+<h3>Suite Room</h3>
+<p>₹4000 / Night</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- Gallery -->
+
+<section class="container" id="gallery">
+
+<h2 class="section-title">Hotel Gallery</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85">
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267">
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1566073771259-6a8506099945">
+</div>
+
+</div>
+
+</section>
+
+<!-- About -->
+
+<section class="container">
+
+<h2 class="section-title">About Us</h2>
+
+<p>
+Hotel Highway Crown offers luxury rooms,
+fine dining restaurant, rooftop cafe,
+and premium stay experience on NH-148 Jaipur.
+</p>
+
+</section>
+
+<!-- Services -->
+
+<section class="container" id="services">
+
+<h2 class="section-title">Our Services</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Restaurant</h3>
+<p>Delicious food available 24x7</p>
+</div>
+
+<div class="card">
+<h3>Roof-Top Cafe</h3>
+<p>Enjoy highway view with coffee</p>
+</div>
+
+<div class="card">
+<h3>Free WiFi</h3>
+<p>High-speed internet in all rooms</p>
+</div>
+
+<div class="card">
+<h3>Parking</h3>
+<p>Large and secure parking area</p>
+</div>
+
+<div class="card">
+<h3>24x7 Security</h3>
+<p>Your safety is our priority</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- Reviews -->
+
+<section class="container">
+
+<h2 class="section-title">What Our Guests Say</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>⭐ ⭐ ⭐ ⭐ ⭐</h3>
+<p>"Best hotel on highway. Rooms were very clean."</p>
+</div>
+
+<div class="card">
+<h3>⭐ ⭐ ⭐ ⭐ ⭐</h3>
+<p>"Food quality and service were excellent."</p>
+</div>
+
+<div class="card">
+<h3>⭐ ⭐ ⭐ ⭐ ⭐</h3>
+<p>"Amazing experience with family stay."</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- Counter -->
+
+<section class="container">
+
+<h2 class="section-title">Why Choose Us</h2>
+
+<div class="grid">
+
+<div class="card">
+<h1 id="guests">0</h1>
+<p>Happy Guests</p>
+</div>
+
+<div class="card">
+<h1 id="rooms-count">0</h1>
+<p>Luxury Rooms</p>
+</div>
+
+<div class="card">
+<h1 id="support">0</h1>
+<p>24x7 Support</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- Booking -->
+
+<section class="container" id="booking">
+
+<h2 class="section-title">Book a Room</h2>
+
+<input type="text" id="name" placeholder="Your Name">
+
+<input type="date" id="checkin">
+
+<input type="date" id="checkout">
+
+<br>
+
+<select id="room">
+
+<option value="">Select Room</option>
+
+<option>Standard</option>
+
+<option>Deluxe</option>
+
+<option>Suite</option>
+
+</select>
+
+<br><br>
+
+<button class="btn" onclick="bookWhatsApp()">
+Book Now
+</button>
+
+</section>
+
+<!-- Contact -->
+
+<section class="container" id="contact">
+
+<h2 class="section-title">Contact Us</h2>
+
+<p>📍 13,14,15 & 7, Shriram Vihar, NH-148, Raisar, Jaipur</p>
+
+<br>
+
+<p>📞 +91 9116354208</p>
+
+<br>
+
+<p>📧 hotelhighwaycrownraisar@gmail.com</p>
+
+</section>
+
+<!-- Google Map -->
+
+<iframe
+src="https://maps.google.com/maps?q=hotelhighwaycrownraisar&output=embed"
+width="100%"
+height="300"
+style="border:0;">
+</iframe>
+
+<!-- Footer -->
+
+<footer>
+
+<p>© 2026 Hotel Highway Crown | All Rights Reserved</p>
+
+</footer>
+
+<!-- Floating Buttons -->
+
+<a href="tel:9116354208" class="call-btn">📞</a>
+
+<a href="https://wa.me/919116354208" class="whatsapp-btn">💬</a>
+
+<!-- Scripts -->
+
+<script>
+
+/* Loader */
+
+window.addEventListener("load", function(){
+
+document.getElementById("loader").style.display = "none";
+
+});
+
+/* Counter */
+
+let guests = 0;
+let rooms = 0;
+let support = 0;
+
+let counter = setInterval(() => {
+
+if(guests < 500){
+guests += 10;
+document.getElementById("guests").innerText = guests + "+";
+}
+
+if(rooms < 50){
+rooms += 1;
+document.getElementById("rooms-count").innerText = rooms + "+";
+}
+
+if(support < 24){
+support += 1;
+document.getElementById("support").innerText = support + "/7";
+}
+
+}, 50);
+
+/* WhatsApp Booking */
+
+function bookWhatsApp(){
+
+let name = document.getElementById('name').value;
+
+let checkin = document.getElementById('checkin').value;
+
+let checkout = document.getElementById('checkout').value;
+
+let room = document.getElementById('room').value;
+
+if(!name || !checkin || !checkout || !room){
+
+alert("Please fill all details");
+
+return;
+
+}
+
+let msg =
+`Booking Request:
+
+Name: ${name}
+
+Room: ${room}
+
+Check-in: ${checkin}
+
+Check-out: ${checkout}`;
+
+window.open(
+`https://wa.me/919116354208?text=${encodeURIComponent(msg)}`
+);
+
+}
+
+</script>
+
+</body>
+</html>
